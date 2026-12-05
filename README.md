@@ -30,6 +30,14 @@ Run migrations:
 bin/rails db:migrate
 ```
 
+### ENV Variables
+```
+CLERK_SECRET_KEY=sk_secret_key
+CLERK_PUBLIC_KEY=pk_public_key
+BILLETTO_KEYPAIR="{api_key:api_secret}"
+
+```
+
 ### Services (job queues, cache servers, search engines, etc.)
 
 ```
@@ -37,8 +45,14 @@ bin/rails db:migrate
 ```
 This job is responsible to sync stories from Billetto to internal DB Story table.
 
-### 
+```
+  Billetto::Event.fetch_events
+```
+this service is responsible to fetch the events from Billetto.
 
-* Deployment instructions
+```
+  Voting::Projection
 
-* ...
+```
+this is the subscriber to fetch the events from event_liked & event_disliked.
+

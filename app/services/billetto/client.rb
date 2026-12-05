@@ -9,7 +9,7 @@ module Billetto
 
     def initialize
       @base_url = 'https://billetto.dk/'
-      @token = 'BLT2KPAJSYG5K9W16EC9C7XPC:DgRkbZpWZkM16X9FeA86WaSDMcUNbcjvCAh4vmaEW4PIkyy8XK'
+      @token = ENV['BILLETTO_KEYPAIR']
     end
 
     def get(path, params = {})
