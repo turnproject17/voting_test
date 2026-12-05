@@ -1,0 +1,14 @@
+<div class="container py-10">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div id="clerk-sign-in"></div>
+  </div>    
+</div>
+
+<%- if clerk.user? %>
+  <div id="clerk-user-button">LoggedIn User</div>
+  <%= link_to :vote, stories_path %>
+<% end -%>
+
+<meta name="clerk-publishable-key"
+      content="pk_test_cm9tYW50aWMtY29kLTkwNzEuY2xlcmsuYWNjb3VudHMuZGV2JA">
+

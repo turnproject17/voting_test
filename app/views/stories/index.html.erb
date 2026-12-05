@@ -1,0 +1,39 @@
+<%= link_to :home, root_path %>
+<div class="container py-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="fw-bold">Events</h2>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <%= current_user.first_name %>
+    <% @stories.each do |story| %>
+      <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm border-0 rounded-4 overflow-hidden">
+
+          <% if story.image_link.present? %>
+            <img src="<%= story.image_link %>"
+                 class="card-img-top"
+                 style="height: 210px; object-fit: cover;"
+                 alt="<%= story.title %>">
+          <% end %>
+
+          <div class="card-body">
+            <h5 class="fw-bold"><%= story.title %></h5>
+
+            <%= button_to "👍 Like #{story.liked_story_votes.count}",
+                  vote_story_url(story),
+                  method: :post,
+                  params: { vote_type: 'like' } %>
+
+            <%= button_to "👎 Dislike #{story.disliked_story_votes.count}",
+                  vote_story_url(story),
+                  method: :post,
+                  params: { vote_type: 'dislike' } %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>
